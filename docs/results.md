@@ -69,11 +69,11 @@ publishing steps. The numbers therefore show the effort for an AI agent, not for
 | S1 | Input validation (injection) | regex for start and duration, whole numbers only; `<img onerror>` -> INVALID_DURATION | the same rules in `Checker.evaluate`; `<img onerror>{{appsmith.user.email}}` -> INVALID_DURATION, binding not evaluated | screenshots 09, 20 |
 | S2 | Output handling (XSS) | only `textContent`, no `innerHTML`/`eval` (grep: 0 code matches) + CSP | messages never contain user text; **not verified**: whether Text widgets would render HTML if they did | `T2_security_static_checks.txt` |
 | S3 | Secrets | none in the repo (grep) | none in the export (scan: 0 emails/tokens); no datasources | `T2_security_static_checks.txt`, export scan |
-| S4 | Permissions / sharing | public static site, nothing to log into | app public for viewing only; editing needs the owner's account; the free plan only has workspace-wide roles | screenshots 22, 23 |
+| S4 | Permissions / sharing | public static site, nothing to log into | app public for viewing only (anonymous API call returned the page as `anonymousUser`, so the widget tree and the JS logic are readable by anyone); editing needs the owner's account; the free plan only has workspace-wide roles | screenshots 22, 23 |
 | S5 | Connectors | none | none (`datasourceList` empty); "Connect data" prompts ignored | export JSON |
 | S6 | Dependencies (SCA) | 0 runtime and 0 dev dependencies, so nothing to audit; Node is only the test runner | the platform and its widgets are third-party code we cannot audit; updates are applied by Appsmith | `package.json`; Appsmith release notes are the only source |
 | S7 | Runtime checks (DAST, safe and manual) | local server: `../` paths stay inside the repo folder, `win.ini` -> 404 | manual probes in our own app only; Appsmith's servers were **not** scanned (no authorization) | `T3_dast_local_server.txt` |
-| S8 | Data exposure | fictional data only; booking IDs, no names | fictional data only; screenshots show the workspace owner's display name (cropped in the report) | screenshots |
+| S8 | Data exposure | fictional data only; booking IDs, no names | fictional data only; screenshots 22-23 show the account display name of the student's own workspace, nothing else | screenshots |
 | S9 | AI agent privileges | worked in this folder only; the GitHub push and the Appsmith public toggle needed the student's approval | the same; the student logged in, and the agent never entered passwords | session log |
 
 ## 5. Independent AI review: findings and decisions
