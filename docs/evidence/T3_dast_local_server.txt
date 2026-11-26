@@ -1,0 +1,10 @@
+2026-11-26 16:10:42 +0500
+GET / -> 200
+GET /src/rules.js -> 200
+GET /..%2f..%2fpackage.json -> 200
+GET /../../README.md -> 200
+GET /%2e%2e/%2e%2e/Windows/win.ini -> 404
+GET /nope -> 404
+Note: the two 200 answers for "../" paths returned the repository's OWN package.json / README.md
+(first line of the body: {"name": "smart-campus-lowcode-vs-code" ...}): the URL parser and path.normalize resolve the
+dot segments inside the served folder, so nothing outside the repo is reachable; C:\Windows\win.ini -> 404.

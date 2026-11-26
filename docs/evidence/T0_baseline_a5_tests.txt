@@ -1,0 +1,11 @@
+2026-11-26 15:49:22 +0500
+commit: 73bd229
+v22.23.5
+   ✓ explain > falls back after the 2000 ms timeout  2003ms
+ ✓ src/App.test.tsx (9 tests) 638ms
+
+ Test Files  12 passed (12)
+      Tests  138 passed (138)
+   Start at  15:49:27
+   Duration  3.63s (transform 637ms, setup 0ms, collect 1.64s, tests 2.73s, environment 1.86s, prepare 2.57s)
+

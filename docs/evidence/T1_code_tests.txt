@@ -1,0 +1,46 @@
+2026-11-26 15:51:46 +0500
+v22.23.5
+$ npm test
+
+> smart-campus-lowcode-vs-code@1.0.0 test
+> node --test --test-reporter=spec tests/rules.test.js
+
+▶ shared acceptance cases T1-T8 (tests/cases.json)
+  ✔ T1: valid free interval -> AVAILABLE (1.1392ms)
+  ✔ T2: overlap with an existing booking -> OVERLAP (0.2094ms)
+  ✔ T3: blocked room -> ROOM_BLOCKED (0.1058ms)
+  ✔ T4: duration = 0 -> DURATION_OUT_OF_RANGE (0.1655ms)
+  ✔ T5: duration = 121 minutes -> DURATION_OUT_OF_RANGE (0.1011ms)
+  ✔ T6: past start time -> PAST_START (0.0836ms)
+  ✔ T7: adjacent non-overlapping interval -> AVAILABLE (0.1576ms)
+  ✔ T8: booking data unchanged after T1-T7 (0.8819ms)
+✔ shared acceptance cases T1-T8 (tests/cases.json) (3.9083ms)
+▶ validation details (AC1, AC2, AC6)
+  ✔ T4/T5/T6 are validation errors, not "unavailable" (0.3772ms)
+  ✔ boundaries: 1 and 120 minutes accepted, 121 rejected (0.9286ms)
+  ✔ start equal to now is rejected (must be strictly in the future) (0.1078ms)
+  ✔ empty, malformed and impossible dates give INVALID_START (0.1097ms)
+  ✔ empty, decimal or text durations give INVALID_DURATION (0.1023ms)
+  ✔ negative duration is out of range (0.0763ms)
+✔ validation details (AC1, AC2, AC6) (1.9207ms)
+▶ availability details (AC3, AC4, AC5)
+  ✔ adjacent on both sides is available (13:00-14:00 touches B004) (0.1308ms)
+  ✔ interval covering two bookings lists both (0.1461ms)
+  ✔ blocked room wins over overlap (fixed order) (0.0786ms)
+  ✔ validation wins over blocked room (0.0766ms)
+  ✔ bookings of another room are ignored (0.0855ms)
+  ✔ the data module is frozen (cannot be changed by mistake) (0.0801ms)
+✔ availability details (AC3, AC4, AC5) (0.7262ms)
+▶ helpers
+  ✔ overlaps uses strict crossing (0.0877ms)
+  ✔ parseDuration accepts only whole numbers (0.071ms)
+✔ helpers (0.2195ms)
+ℹ tests 22
+ℹ suites 4
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.7551
+EXIT=0

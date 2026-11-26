@@ -1,0 +1,11 @@
+2026-11-26 16:09:23 +0500
+$ grep -rniE "(api[_-]?key|secret|token|password|bearer|@[a-z0-9-]+\.(com|kz|edu))" --exclude-dir=.git .
+./README.md:35:All data is fictional. No secrets are stored in this repository or in the Appsmith app.
+matches: 0  (1 = none found)
+
+$ node -e dependencies
+dependencies: 0 devDependencies: 0
+
+$ grep -n "innerHTML\|eval(\|new Function\|document.write" src/*.js lowcode/Checker.js
+src/ui.js:2:// Every value is written with textContent (never innerHTML), so typed text cannot inject markup (XSS).
+matches: 0  (1 = none found)
