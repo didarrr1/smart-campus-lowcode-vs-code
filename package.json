@@ -1,0 +1,12 @@
+{
+  "name": "smart-campus-lowcode-vs-code",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart Campus Room Availability Checker: code-based vs low-code (Appsmith) comparison, Practice #13",
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-reporter=spec tests/rules.test.js",
+    "start": "node tools/serve.js 5182"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Smart Campus Room Checker (code-based)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Smart Campus Room Availability Checker</h1>
+    <p class="sub">Code-based track · Practice #13 · fictional data only</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="req-title">
+      <h2 id="req-title">Check Seminar Room 12</h2>
+      <form id="check-form" novalidate>
+        <label for="start">Start date and time</label>
+        <input id="start" name="start" type="datetime-local" required>
+
+        <label for="duration">Duration (minutes, 1-120)</label>
+        <input id="duration" name="duration" type="text" inputmode="numeric" placeholder="e.g. 60" required>
+
+        <label class="check"><input id="blocked" name="blocked" type="checkbox"> Room is blocked (maintenance)</label>
+
+        <button type="submit" id="check-btn">Check availability</button>
+      </form>
+    </section>
+
+    <section class="card" aria-live="polite" aria-labelledby="res-title">
+      <h2 id="res-title">Result</h2>
+      <p id="decision" class="decision neutral">No check yet</p>
+      <p><span class="label">Reason code:</span> <code id="reason-code">-</code></p>
+      <p id="message" class="message">Enter a start time and duration, then press "Check availability".</p>
+    </section>
+
+    <section class="card" aria-labelledby="book-title">
+      <h2 id="book-title">Existing bookings (read-only)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Date</th><th>Start</th><th>End</th></tr></thead>
+          <tbody id="bookings"></tbody>
+        </table>
+      </div>
+      <p id="integrity" class="integrity">Booking data unchanged: yes (0 checks)</p>
+    </section>
+  </main>
+
+  <script type="module" src="src/ui.js"></script>
+</body>
+</html>

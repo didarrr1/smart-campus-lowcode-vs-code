@@ -1,0 +1,14 @@
+{
+  "note": "Shared test inputs T1-T8, prepared before either implementation (Task #02). Used unchanged by the code-based tests and by the manual Appsmith run.",
+  "now": "2026-11-26T12:00",
+  "cases": [
+    { "id": "T1", "title": "valid free interval", "start": "2027-03-15T12:00", "durationMinutes": "60", "roomBlocked": false, "expected": { "available": true, "reasonCode": "AVAILABLE" } },
+    { "id": "T2", "title": "overlap with an existing booking", "start": "2027-03-15T10:30", "durationMinutes": "60", "roomBlocked": false, "expected": { "available": false, "reasonCode": "OVERLAP" } },
+    { "id": "T3", "title": "blocked room", "start": "2027-03-15T12:00", "durationMinutes": "60", "roomBlocked": true, "expected": { "available": false, "reasonCode": "ROOM_BLOCKED" } },
+    { "id": "T4", "title": "duration = 0", "start": "2027-03-15T12:00", "durationMinutes": "0", "roomBlocked": false, "expected": { "available": false, "reasonCode": "DURATION_OUT_OF_RANGE" } },
+    { "id": "T5", "title": "duration = 121 minutes", "start": "2027-03-15T12:00", "durationMinutes": "121", "roomBlocked": false, "expected": { "available": false, "reasonCode": "DURATION_OUT_OF_RANGE" } },
+    { "id": "T6", "title": "past start time", "start": "2026-01-10T12:00", "durationMinutes": "60", "roomBlocked": false, "expected": { "available": false, "reasonCode": "PAST_START" } },
+    { "id": "T7", "title": "adjacent non-overlapping interval", "start": "2027-03-15T11:00", "durationMinutes": "60", "roomBlocked": false, "expected": { "available": true, "reasonCode": "AVAILABLE" } },
+    { "id": "T8", "title": "booking data unchanged after checks", "afterCases": ["T1", "T2", "T3", "T4", "T5", "T6", "T7"], "expected": { "bookingCount": 2, "unchanged": true } }
+  ]
+}
